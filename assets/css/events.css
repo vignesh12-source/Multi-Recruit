@@ -141,7 +141,6 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adju
 .ev-event h3 { font-size: 1.125rem; }
 .ev .ev-text { margin-top: 24px; max-width: 65ch; }
 .ev-text p + p { margin-top: 24px; }
-.ev-event .ev-draft { margin-bottom: 40px !important; }
 
 /* Banner: navy with breadcrumb, like the blog detail page */
 .ev-hero { background: var(--navy); color: #fff; padding-block: 24px 48px; }
@@ -153,8 +152,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adju
 .ev-crumbs a { display: inline-block; padding-block: 4px; text-decoration: none; }
 .ev-crumbs a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .ev-crumbs [aria-current] { color: #fff; padding-block: 4px; }
-.ev-labels { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-weight: 500; }
-.ev-label { padding: 4px 12px; background: var(--cyan); color: var(--navy); font-size: .875rem; font-weight: 600; }
+.ev-labels { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-weight: 500; }
+.ev-label { padding: 6px 16px; background: var(--cyan); color: var(--navy); font-size: .875rem; font-weight: 600; }
 .ev-hero h1 { margin-top: 24px; }
 .ev-lead { margin-top: 24px !important; max-width: 55ch; font-size: 1.125rem; }
 .ev-hero .ev-btn { margin-top: 40px; }
@@ -196,7 +195,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adju
 .ev-reg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
 .ev-reg-info, .ev-panel { padding: 48px; }
 .ev-reg-info { background: var(--navy); color: #778da9; line-height: 1.625; }
-.ev .ev-reg-tag { width: fit-content; margin-bottom: 24px; padding: 6px 16px; background: rgba(255,255,255,.1); color: var(--cyan); font-size: .875rem; }
+.ev .ev-reg-tag { display: flex; flex-wrap: wrap; gap: 0 14px; width: fit-content; margin-bottom: 28px; padding: 8px 20px; background: rgba(255,255,255,.1); color: var(--cyan); font-size: .875rem; }
+.ev-reg-tag i { font-style: normal; opacity: .5; }
+@media (max-width: 420px) { .ev-reg-tag i { display: none; } }
 .ev-reg-info h2 { color: #fff; }
 .ev .ev-reg-event { margin: 16px 0 8px; color: #fff; font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
 .ev .ev-reg-facts { display: grid; gap: 16px; margin-top: 32px; }

@@ -123,11 +123,10 @@
     var ev = findEvent();
     if (!ev) { $('#missing').hidden = false; return; }
     var past = isPast(ev);
-    var kind = { 'Online': 'Online Event', 'In-Person': 'Offline Event', 'Hybrid': 'Online and Offline Event' }[ev.mode];
+    var kind = { 'Online': 'Online Event', 'In-Person': 'In-Person Event', 'Hybrid': 'Online and In-Person Event' }[ev.mode];
 
     document.title = ev.title + ' | Multi Recruit Events';
     $('meta[name="description"]').content = ev.summary;
-    $('#draft').hidden = !ev.sample;
     $('#label').textContent = past ? 'Past Event' : 'Upcoming Event';
     $('#kind').textContent = kind;
     $('#title').textContent = $('#crumb').textContent = ev.title;
@@ -136,7 +135,7 @@
     $('#photo').alt = ev.alt || '';
     $('#photo').classList.toggle('is-poster', !!ev.poster);
 
-    // Offline events show the venue, online events the platform, hybrid events both
+    // In-person events show the venue, online events the platform, hybrid events both
     var facts = [['cal', 'Date', day(ev)], ['clock', 'Time', time(ev)],
       ['pin', 'Venue', ev.mode !== 'Online' && ev.venue], ['screen', 'Online platform', ev.mode !== 'In-Person' && ev.platform]];
     $('[data-facts]').innerHTML = facts.filter(function (f) { return f[2]; }).map(function (f) {
@@ -152,7 +151,7 @@
     $('#speakers').innerHTML = (ev.speakers || []).map(speaker).join('');
     $('#speakers-box').hidden = !(ev.speakers && ev.speakers.length);
     // Registration panel: date and time share one box, then venue and/or platform
-    $('#reg-kind').textContent = ev.type + ' | ' + kind;
+    $('#reg-kind').innerHTML = '<span>' + esc(ev.type) + '</span> <i>|</i> <span>' + esc(kind) + '</span>';
     $('#reg-event').textContent = $('#form-event').textContent = ev.title;
     $('#reg-summary').textContent = ev.summary;
     $('#reg-facts').innerHTML = [['cal', time(ev) ? 'Date and time' : 'Date', [day(ev), time(ev)].filter(Boolean).join(', ')]]

@@ -1,7 +1,7 @@
 /* All event content lives here. See README.md.
    Events move from "Upcoming" to "Past" by themselves once `end` has passed.
    type:  Summit, Webinar, Roundtable Discussion, Networking, Conference, Forum, Conclave, Workshop
-   mode:  "In-Person" (shown as Offline Event), "Online" or "Hybrid"
+   mode:  "In-Person" (shown as In-Person Event), "Online" or "Hybrid"
    venue: shown for In-Person and Hybrid;  platform: shown for Online and Hybrid
    poster: true shows the banner image uncropped; use it for artwork that contains text
    about: paragraphs for "About the Event";  topics: its bullet points
@@ -10,7 +10,7 @@
              bio is the short area of expertise shown next to the microphone
    speakersIntro: optional line under "Meet the Speakers"
    link:  optional; sends the card to an existing page instead of event.html
-   sample: true marks placeholder content and shows the draft notice */
+   sample: true marks placeholder content and shows the draft notice on the listing page */
 window.MR_EVENTS = {
   // URL that receives registrations. While empty, visitors are offered a pre-filled email instead.
   formEndpoint: '',
