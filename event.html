@@ -173,16 +173,20 @@
           <div class="ev-field"><label class="ev-sr" for="f-company">Company Name</label><input id="f-company" name="company" placeholder="Company Name" autocomplete="organization"></div>
           <div class="ev-field"><label class="ev-sr" for="f-designation">Designation</label><input id="f-designation" name="designation" placeholder="Designation" autocomplete="organization-title"></div>
           <div class="ev-field ev-wide"><label class="ev-sr" for="f-linkedin">LinkedIn Profile URL</label><input id="f-linkedin" name="linkedin" type="url" placeholder="LinkedIn Profile URL"></div>
-          <div class="ev-field ev-wide ev-pick"><label class="ev-sr" for="f-moderation">Moderation</label><select id="f-moderation" name="moderation"><option value="">Moderation</option><option>Moderator</option><option>Panelist</option><option>Attendee</option></select></div>
+          <fieldset class="ev-multi ev-wide">
+            <legend id="part-label">How would you like to participate in the <span id="form-type">summit</span>? <span class="ev-hint">(Select all that apply)</span></legend>
+            <div class="ev-pick">
+              <button type="button" id="part-toggle" aria-expanded="false" aria-controls="part-list" aria-labelledby="part-label part-value"><span id="part-value">Select options</span></button>
+              <div class="ev-options" id="part-list" hidden>
+                <label><input type="checkbox" name="participation" value="Attend as a Delegate">Attend as a Delegate</label>
+                <label><input type="checkbox" name="participation" value="Participate as a Panelist">Participate as a Panelist</label>
+                <label><input type="checkbox" name="participation" value="Participate as a Moderator">Participate as a Moderator</label>
+                <label><input type="checkbox" name="participation" value="Interested in being a Speaker">Interested in being a Speaker</label>
+                <label><input type="checkbox" name="participation" value="Attend as a Sponsor / Partner">Attend as a Sponsor / Partner</label>
+              </div>
+            </div>
+          </fieldset>
         </div>
-        <fieldset class="ev-choice">
-          <legend>How would you like to participate in the <span id="form-type">summit</span>? <span class="ev-hint">(Select all that apply)</span></legend>
-          <label><input type="checkbox" name="participation" value="Attend as a Delegate">Attend as a Delegate</label>
-          <label><input type="checkbox" name="participation" value="Participate as a Panelist">Participate as a Panelist</label>
-          <label><input type="checkbox" name="participation" value="Participate as a Moderator">Participate as a Moderator</label>
-          <label><input type="checkbox" name="participation" value="Interested in being a Speaker">Interested in being a Speaker</label>
-          <label><input type="checkbox" name="participation" value="Attend as a Sponsor / Partner">Attend as a Sponsor / Partner</label>
-        </fieldset>
         <button class="ev-btn ev-btn-amber" type="submit">Submit Now</button>
         <p class="ev-status" id="reg-status" role="status"></p>
       </form>

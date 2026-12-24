@@ -217,6 +217,33 @@
       f.addEventListener('blur', function () { if (f.value) check(f); });
       f.addEventListener('input', function () { if (f.getAttribute('aria-invalid')) check(f); });
     });
+    // Participation: a dropdown of checkboxes that shows every ticked option in the field
+    var multi = $('.ev-multi', form);
+    var toggle = $('#part-toggle');
+    var list = $('#part-list');
+    function setList(open) {
+      list.hidden = !open;
+      toggle.setAttribute('aria-expanded', open);
+    }
+    function showPicked() {
+      var picked = $$('input:checked', list).map(function (i) { return '<span class="ev-tag">' + esc(i.value) + '</span>'; });
+      $('#part-value').innerHTML = picked.join(' ') || 'Select options';
+    }
+    toggle.addEventListener('click', function () { setList(list.hidden); });
+    list.addEventListener('change', showPicked);
+    multi.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !list.hidden) { setList(false); toggle.focus(); }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      setList(true);
+      var boxes = $$('input', list);
+      var next = boxes.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1);
+      boxes[Math.max(0, Math.min(next, boxes.length - 1))].focus();
+    });
+    ['click', 'focusin'].forEach(function (type) {
+      document.addEventListener(type, function (e) { if (!multi.contains(e.target)) setList(false); });
+    });
+    showPicked();
     function say(text, isError) {
       status.textContent = text;
       status.classList.toggle('is-error', !!isError);
@@ -224,8 +251,7 @@
     function offerEmail(data) {
       var body = [['Event', ev.title], ['Date', day(ev)], ['Full Name', data.get('name')], ['Email Address', data.get('email')],
         ['Official email address', data.get('official_email')], ['Contact Number', data.get('phone')], ['Company Name', data.get('company')],
-        ['Designation', data.get('designation')], ['LinkedIn Profile URL', data.get('linkedin')], ['Moderation', data.get('moderation')],
-        ['Participation', data.get('participation')]]
+        ['Designation', data.get('designation')], ['LinkedIn Profile URL', data.get('linkedin')], ['Participation', data.get('participation')]]
         .filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
       var link = document.createElement('a');
       link.href = 'mailto:info@multirecruit.com?subject=' + encodeURIComponent('Registration: ' + ev.title) + '&body=' + encodeURIComponent(body);
