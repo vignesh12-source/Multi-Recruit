@@ -153,6 +153,7 @@
     // Registration panel: date and time share one box, then venue and/or platform
     $('#reg-kind').innerHTML = '<span>' + esc(ev.type) + '</span> <i>|</i> <span>' + esc(kind) + '</span>';
     $('#reg-event').textContent = $('#form-event').textContent = ev.title;
+    $('#form-type').textContent = ev.type.toLowerCase();
     $('#reg-summary').textContent = ev.summary;
     $('#reg-facts').innerHTML = [['cal', time(ev) ? 'Date and time' : 'Date', [day(ev), time(ev)].filter(Boolean).join(', ')]]
       .concat(facts.slice(2)).filter(function (f) { return f[2]; }).map(function (f) {
@@ -223,7 +224,8 @@
     function offerEmail(data) {
       var body = [['Event', ev.title], ['Date', day(ev)], ['Full Name', data.get('name')], ['Email Address', data.get('email')],
         ['Official email address', data.get('official_email')], ['Contact Number', data.get('phone')], ['Company Name', data.get('company')],
-        ['Designation', data.get('designation')], ['LinkedIn Profile URL', data.get('linkedin')], ['Interested in Moderation', data.get('moderation')]]
+        ['Designation', data.get('designation')], ['LinkedIn Profile URL', data.get('linkedin')], ['Moderation', data.get('moderation')],
+        ['Participation', data.get('participation')]]
         .filter(function (r) { return r[1]; }).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
       var link = document.createElement('a');
       link.href = 'mailto:info@multirecruit.com?subject=' + encodeURIComponent('Registration: ' + ev.title) + '&body=' + encodeURIComponent(body);
@@ -246,6 +248,8 @@
       if (bad.length) { bad[0].focus(); return; }
       var data = new FormData(form);
       data.append('event', ev.title);
+      // Several boxes can be ticked: send them as one comma-separated value
+      data.set('participation', data.getAll('participation').join(', '));
       // Not connected yet: samples preview the success message, real events offer email
       if (!DATA.formEndpoint) { if (ev.sample) done(true); else offerEmail(data); return; }
       submit.disabled = true;
